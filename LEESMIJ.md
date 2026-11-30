@@ -311,11 +311,19 @@ desgewenst handmatig kunt vastleggen:
 { "Deuruxolitinib": "D11AH09", "Een middel dat juist níét gekoppeld moet worden": null }
 ```
 
-**Dekking: 636 van de 1.924 regels (200 stoffen), waarvan 634 nu al add-on.**
+**Dekking: 650 van de 1.924 regels (204 stoffen), waarvan 648 nu al add-on.**
 Dat is geen tekortkoming van het matchen maar de werkelijke overlap: de
 GS-lijst bevat ruim 350 stoffen, en een Horizonscan-middel zonder ATC heeft
 simpelweg nog geen add-on tegenhanger. Juist dat maakt het filter **"Al add-on"**
 bruikbaar — wat eronder valt is de pijplijn die er de komende jaren bij kan komen.
+
+> **Let op bij lokaal bouwen.** De systeem-Python op deze Mac draait op een oude
+> LibreSSL en kan farmatec.nl niet bereiken; `ophalen.py` meldt dan
+> "geen link gevonden" en slaat die bron over. De build gaat gewoon door, maar
+> met minder ATC-koppelingen -- dat kostte op 30 november 12 koppelingen zonder
+> dat het opviel. Controleer daarom de regel `ATC: ... regels` in de bouwuitvoer
+> voordat je een lokaal gebouwde pagina vastlegt. In GitHub Actions speelt dit
+> niet. Handmatig ophalen kan met `curl` naar `bron/addon-gs.zip`.
 
 In het detailpaneel staat de naam waaróp gekoppeld is erbij, zodat een verkeerde
 koppeling opvalt in plaats van als feit te blijven staan. De link gaat naar
