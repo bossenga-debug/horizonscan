@@ -110,14 +110,16 @@ def bijwerken(middelen, peildatum=None, schrijven=True):
 
     if schrijven:
         os.makedirs(HISTORIE, exist_ok=True)
-        if nieuw or eerste_keer:
-            # Een peildatum die al in het logboek staat, wordt vervangen. Anders
-            # verdubbelt alles zodra een run op dezelfde dag wordt overgedaan.
-            logboek['gebeurtenissen'] = [g for g in logboek['gebeurtenissen']
-                                         if g['datum'] != peildatum] + nieuw
-            logboek['peildata'] = sorted(set(logboek.get('peildata', []) + [peildatum]))
-            with open(LOGBOEK, 'w', encoding='utf-8') as f:
-                json.dump(logboek, f, ensure_ascii=False, indent=1, sort_keys=True)
+        # De peildatum wordt altijd vastgelegd, ook als er niets veranderd is.
+        # Anders is achteraf niet te zien of een maand is gecontroleerd of
+        # overgeslagen, en leest een leeg overzicht als een kapotte tool.
+        # Een peildatum die al in het logboek staat, wordt vervangen. Anders
+        # verdubbelt alles zodra een run op dezelfde dag wordt overgedaan.
+        logboek['gebeurtenissen'] = [g for g in logboek['gebeurtenissen']
+                                     if g['datum'] != peildatum] + nieuw
+        logboek['peildata'] = sorted(set(logboek.get('peildata', []) + [peildatum]))
+        with open(LOGBOEK, 'w', encoding='utf-8') as f:
+            json.dump(logboek, f, ensure_ascii=False, indent=1, sort_keys=True)
         with open(MOMENTOPNAME, 'w', encoding='utf-8') as f:
             json.dump({'datum': peildatum, 'middelen': nu}, f,
                       ensure_ascii=False, indent=1, sort_keys=True)

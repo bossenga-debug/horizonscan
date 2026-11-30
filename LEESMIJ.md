@@ -272,6 +272,19 @@ update" niet meer. Wat er intussen verandert gaat niet verloren: het telt mee bi
 de volgende maandrun, die tegen de laatst vastgelegde momentopname vergelijkt.
 Lokaal testen doe je om dezelfde reden met `python3 bouw_site.py --geen-historie`.
 
+**Elke run legt een peildatum vast, ook als er niets veranderd is.** Het tabblad
+toont die datum dan met "gecontroleerd, geen wijzigingen". Dat is geen opsmuk:
+zonder dat onderscheid is achteraf niet te zien of een maand is gecontroleerd of
+overgeslagen, en leest een leeg overzicht als een kapotte tool. Staan er op een
+peildatum wel wijzigingen maar vallen die buiten de ingestelde filters, dan staat
+er "geen wijzigingen binnen deze filters" -- ook dat is een ander antwoord dan
+"er was niets".
+
+De peildata van 5 oktober en 5 november 2026 zijn met terugwerkende kracht
+aangevuld. Die runs hadden aantoonbaar gedraaid en hun momentopnamen waren
+byte-identiek, dus er viel niets te melden -- maar onder de oude regel werd de
+datum dan ook niet vastgelegd.
+
 Het tabblad toont de laatste 24 maanden (`MAANDEN_HISTORIE` in `bouw_site.py`);
 het logboek zelf bewaart alles. Een peildatum die al in het logboek staat, wordt
 bij een herhaalde run vervangen in plaats van verdubbeld.

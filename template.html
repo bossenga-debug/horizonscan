@@ -596,45 +596,58 @@ function datumNL(iso){
 
 function tekenMutaties(){
   const bak=$("#mutatielijst");
-  if(!DATA.mutaties.length){
-    bak.innerHTML=`<p class="leeg">Nog geen mutaties vastgelegd.<br>
-      <span style="font-size:13px">De Horizonscan publiceert geen archief, dus de historie wordt
-      vanaf ${esc(datumNL(DATA.historie_start))} zelf opgebouwd. Bij de volgende maandelijkse run
-      verschijnt hier wat er sindsdien is veranderd.</span></p>`;
-    return;
-  }
   /* De filters werken door op het middel achter de mutatie. Een afgevoerd middel
      staat niet meer in de dataset; die tonen we alleen als er niet gefilterd is,
      want we kunnen niet vaststellen of het aan de filters voldoet. */
   const gefilterd_actief = S.zoek||S.domein||S.fase||S.sluis||S.vergoeding||S.kader||
-                           S.waarde||S.wees||S.atmp||S.prime||S.addon;
+                           S.waarde||S.wees||S.atmp||S.prime||S.addon||S.indicaties.length;
   const zichtbaar = DATA.mutaties.filter(g=>{
     const m=PER_ID[g.id];
     return m ? pasZonderPeriode(m) : !gefilterd_actief;
   });
-
-  if(!zichtbaar.length){
-    bak.innerHTML=`<p class="leeg">Geen mutaties die aan deze filters voldoen.</p>`;
-    return;
-  }
 
   const perDatum=new Map();
   zichtbaar.forEach(g=>{
     if(!perDatum.has(g.datum)) perDatum.set(g.datum,[]);
     perDatum.get(g.datum).push(g);
   });
+  // Hoeveel er op een peildatum stonden vóór het filteren: alleen zo is
+  // "niets veranderd" te onderscheiden van "niets binnen deze filters".
+  const totaalPerDatum=new Map();
+  DATA.mutaties.forEach(g=>totaalPerDatum.set(g.datum,(totaalPerDatum.get(g.datum)||0)+1));
+
+  /* Alle peildata tonen, ook die zonder gebeurtenissen. Een maand waarin niets
+     veranderde is een uitkomst, geen leegte -- zonder die regel lijkt de tool
+     stil te staan terwijl hij gewoon elke maand gekeken heeft. */
+  const peildata=[...new Set([...(DATA.peildata||[]), ...perDatum.keys()])].sort().reverse();
+  if(!peildata.length){
+    bak.innerHTML=`<p class="leeg">Nog geen mutaties vastgelegd.<br>
+      <span style="font-size:13px">De Horizonscan publiceert geen archief, dus de historie wordt
+      vanaf ${esc(datumNL(DATA.historie_start))} zelf opgebouwd. Bij de volgende maandelijkse run
+      verschijnt hier wat er sindsdien is veranderd.</span></p>`;
+    return;
+  }
 
   const woorden={nieuw:"nieuw opgenomen",afgevoerd:"afgevoerd",herzien:"herzien"};
-  bak.innerHTML=[...perDatum.keys()].sort().reverse().map(datum=>{
-    const groep=perDatum.get(datum);
-    const t={nieuw:0,afgevoerd:0,herzien:0}, gewijzigd=new Set();
-    groep.forEach(g=>g.soort==="gewijzigd"?gewijzigd.add(g.id):t[g.soort]++);
-    const tel=[t.nieuw&&`${t.nieuw} nieuw`, gewijzigd.size&&`${gewijzigd.size} gewijzigd`,
-               t.afgevoerd&&`${t.afgevoerd} afgevoerd`, t.herzien&&`${t.herzien} herzien`]
-              .filter(Boolean).join(" · ");
+  const orde={nieuw:0,afgevoerd:1,gewijzigd:2,herzien:3};
+  bak.innerHTML=peildata.map(datum=>{
+    const groep=perDatum.get(datum)||[];
+    const eerste = datum===DATA.historie_start;
+
+    let tel;
+    if(eerste && !groep.length) tel="eerste meting — hiervandaan wordt vergeleken";
+    else if(!groep.length) tel = totaalPerDatum.get(datum)
+      ? "geen wijzigingen binnen deze filters" : "gecontroleerd, geen wijzigingen";
+    else {
+      const t={nieuw:0,afgevoerd:0,herzien:0}, gewijzigd=new Set();
+      groep.forEach(g=>g.soort==="gewijzigd"?gewijzigd.add(g.id):t[g.soort]++);
+      tel=[t.nieuw&&`${t.nieuw} nieuw`, gewijzigd.size&&`${gewijzigd.size} gewijzigd`,
+           t.afgevoerd&&`${t.afgevoerd} afgevoerd`, t.herzien&&`${t.herzien} herzien`]
+          .filter(Boolean).join(" · ");
+    }
+
     // Binnen een peildatum eerst de nieuwe en afgevoerde middelen: dat is het
     // grove nieuws, de veldwijzigingen zijn het detail.
-    const orde={nieuw:0,afgevoerd:1,gewijzigd:2,herzien:3};
     const regels=groep.slice().sort((a,b)=>
       (orde[a.soort]-orde[b.soort]) || a.stof.localeCompare(b.stof,"nl")).map(g=>{
       const kleur=KLEUR[g.domein]||"var(--muted)";
