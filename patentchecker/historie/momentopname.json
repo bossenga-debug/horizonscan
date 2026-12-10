@@ -147,6 +147,7 @@
    "117388",
    "118226",
    "123226",
+   "133094",
    "17033",
    "17034",
    "31627",
@@ -250,7 +251,7 @@
   "verlenging": "Extension Granted"
  },
  "L01EF01": {
-  "eval": 1,
+  "eval": 3,
   "kopie": [
    "Palbociclib Viatris (Authorised)"
   ],
@@ -284,14 +285,17 @@
  "L01EJ01": {
   "eval": 1,
   "kopie": [
+   "Ruxolitinib Krka (Opinion)",
    "Ruxolitinib Viatris (Authorised)",
-   "Ruxolitinib Zentiva (Opinion)"
+   "Ruxolitinib Zentiva (Authorised)"
   ],
   "naam": "Ruxolitinib",
   "nl": [
    "EU/1/12/773"
   ],
-  "pijplijn": [],
+  "pijplijn": [
+   "Ruxolitinib (Viatris)"
+  ],
   "spc_bron": "RVO",
   "spc_einde": "2028-02-27",
   "spc_klasse": "actief",
@@ -403,7 +407,9 @@
    "EU/1/20/1456",
    "EU/1/25/1949"
   ],
-  "pijplijn": [],
+  "pijplijn": [
+   "Zercepac (Intas)"
+  ],
   "spc_bron": "RVO",
   "spc_einde": "2014-07-28",
   "spc_klasse": "verlopen",
@@ -427,9 +433,9 @@
   "verlenging": ""
  },
  "L01FD02": {
-  "eval": 1,
+  "eval": 2,
   "kopie": [
-   "Pebrilzo (Opinion)",
+   "Pebrilzo (Authorised)",
    "Poherdy (Authorised)"
   ],
   "naam": "Pertuzumab",
@@ -654,10 +660,10 @@
   ],
   "pijplijn": [],
   "spc_bron": "RVO",
-  "spc_einde": "2029-03-11",
+  "spc_einde": "2029-09-11",
   "spc_klasse": "actief",
   "studies": [],
-  "verlenging": "Application Pending"
+  "verlenging": "Extension Granted"
  },
  "L01XL03": {
   "eval": 0,
@@ -688,7 +694,7 @@
   "verlenging": ""
  },
  "L02BB04": {
-  "eval": 0,
+  "eval": 1,
   "kopie": [
    "Enzalutamide Accordpharma (Authorised)",
    "Enzalutamide Viatris (Authorised)"
@@ -744,7 +750,9 @@
   "nl": [
    "EU/1/07/389"
   ],
-  "pijplijn": [],
+  "pijplijn": [
+   "Abatacept ()"
+  ],
   "spc_bron": "RVO",
   "spc_einde": "2017-12-15",
   "spc_klasse": "verlopen",
@@ -1001,6 +1009,7 @@
    "EU/1/14/980"
   ],
   "pijplijn": [
+   "Secukinumab (Celltrion)",
    "Secukinumab-bthr (Bio-Thera Solutions)"
   ],
   "spc_bron": "RVO",
@@ -1097,7 +1106,9 @@
   "nl": [
    "EU/1/14/923"
   ],
-  "pijplijn": [],
+  "pijplijn": [
+   "Vedolizumab ()"
+  ],
   "spc_bron": "RVO",
   "spc_einde": "2026-04-12",
   "spc_klasse": "verlopen",
@@ -1115,13 +1126,13 @@
   ],
   "pijplijn": [],
   "spc_bron": "RVO",
-  "spc_einde": "2028-12-15",
+  "spc_einde": "2029-06-15",
   "spc_klasse": "actief",
   "studies": [
    "NCT06847724",
    "NCT07606521"
   ],
-  "verlenging": "Application Pending"
+  "verlenging": "Extension Granted"
  },
  "L04AJ01": {
   "eval": 0,
@@ -1215,7 +1226,6 @@
    "115734",
    "117146",
    "117380//117146",
-   "121158//117146",
    "123678//17505",
    "129147//117146",
    "129817//117146",
@@ -1265,7 +1275,8 @@
   "kopie": [],
   "naam": "Onasemnogeen abeparvovec",
   "nl": [
-   "EU/1/20/1443"
+   "EU/1/20/1443",
+   "EU/1/26/2038"
   ],
   "pijplijn": [],
   "spc_bron": "Horizonscan",
@@ -1346,7 +1357,7 @@
   "kopie": [
    "Byooviz (Authorised)",
    "Epruvy (previously Ranibizumab Midas) (Authorised)",
-   "Fovlussea (Opinion)",
+   "Fovlussea (Authorised)",
    "Ranivisio (Authorised)",
    "Ranluspec (Authorised)",
    "Rexatilux (Authorised)",
@@ -1402,8 +1413,10 @@
   "naam": "Aflibercept",
   "nl": [
    "EU/1/12/797",
+   "EU/1/23/1751",
    "EU/1/24/1865",
    "EU/1/24/1867",
+   "EU/1/24/1887",
    "EU/1/24/1888",
    "EU/1/24/1895",
    "EU/1/25/1909",

@@ -2,6 +2,132 @@
  "begin": "2026-09-21",
  "regels": [
   {
+   "datum": "2026-12-10",
+   "atc": "L01FD01",
+   "naam": "Trastuzumab",
+   "soort": "pijplijn",
+   "tekst": "Horizonscan: Zercepac (Intas)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "S01LA04",
+   "naam": "Ranibizumab",
+   "soort": "ema",
+   "tekst": "EMA: Fovlussea (Authorised)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "M09AX09",
+   "naam": "Onasemnogeen abeparvovec",
+   "soort": "nl",
+   "tekst": "Handelsvergunningen op de NL add-on-lijst: 1 → 2"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "M03AX01",
+   "naam": "Botuline toxine",
+   "soort": "nl",
+   "tekst": "Handelsvergunningen op de NL add-on-lijst: 15 → 14"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L01XK01",
+   "naam": "Olaparib",
+   "soort": "spc",
+   "tekst": "SPC: 2029-03-11 (actief) → 2029-09-11 (actief)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L04AA24",
+   "naam": "Abatacept",
+   "soort": "pijplijn",
+   "tekst": "Horizonscan: Abatacept ()"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L01EF01",
+   "naam": "Palbociclib",
+   "soort": "aanvraag",
+   "tekst": "Aanvragen bij EMA in beoordeling: 1 → 3"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L01FD02",
+   "naam": "Pertuzumab",
+   "soort": "aanvraag",
+   "tekst": "Aanvragen bij EMA in beoordeling: 1 → 2"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L01FD02",
+   "naam": "Pertuzumab",
+   "soort": "ema",
+   "tekst": "EMA: Pebrilzo (Authorised)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L02BB04",
+   "naam": "Enzalutamide",
+   "soort": "aanvraag",
+   "tekst": "Aanvragen bij EMA in beoordeling: 0 → 1"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L04AC10",
+   "naam": "Secukinumab",
+   "soort": "pijplijn",
+   "tekst": "Horizonscan: Secukinumab (Celltrion)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L01EJ01",
+   "naam": "Ruxolitinib",
+   "soort": "pijplijn",
+   "tekst": "Horizonscan: Ruxolitinib (Viatris)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L01EJ01",
+   "naam": "Ruxolitinib",
+   "soort": "ema",
+   "tekst": "EMA: Ruxolitinib Zentiva (Authorised)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L01EJ01",
+   "naam": "Ruxolitinib",
+   "soort": "ema",
+   "tekst": "EMA: Ruxolitinib Krka (Opinion)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L04AG05",
+   "naam": "Vedolizumab",
+   "soort": "pijplijn",
+   "tekst": "Horizonscan: Vedolizumab ()"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "J06BA02",
+   "naam": "Immunoglobuline normaal intravasculair",
+   "soort": "nl",
+   "tekst": "Handelsvergunningen op de NL add-on-lijst: 14 → 15"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "L04AG08",
+   "naam": "Ocrelizumab",
+   "soort": "spc",
+   "tekst": "SPC: 2028-12-15 (actief) → 2029-06-15 (actief)"
+  },
+  {
+   "datum": "2026-12-10",
+   "atc": "S01LA05",
+   "naam": "Aflibercept",
+   "soort": "nl",
+   "tekst": "Handelsvergunningen op de NL add-on-lijst: 8 → 10"
+  },
+  {
    "datum": "2026-11-10",
    "atc": "L01FG01",
    "naam": "Bevacizumab",

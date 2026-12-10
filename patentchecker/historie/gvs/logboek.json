@@ -2,6 +2,13 @@
  "begin": "2026-09-29",
  "regels": [
   {
+   "datum": "2026-12-10",
+   "atc": "A10BJ06",
+   "naam": "Semaglutide",
+   "soort": "pijplijn",
+   "tekst": "Horizonscan: Semaglutide ()"
+  },
+  {
    "datum": "2026-11-10",
    "atc": "N07XX08",
    "naam": "Tafamidis",

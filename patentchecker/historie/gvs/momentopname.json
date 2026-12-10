@@ -28,7 +28,9 @@
   "kopie": [],
   "naam": "Semaglutide",
   "nl": [],
-  "pijplijn": [],
+  "pijplijn": [
+   "Semaglutide ()"
+  ],
   "spc_bron": "RVO",
   "spc_einde": "2031-03-19",
   "spc_klasse": "actief",
