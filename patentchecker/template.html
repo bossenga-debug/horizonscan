@@ -317,6 +317,12 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <script>
 const DATA = /*DATA*/null/*DATA*/;
 const M = DATA.middelen;
+// arrangementenoverzicht (medicatieadvies.nl/apotheekdata/arrangementen.html); ontbreekt het, dan blijft het blok weg
+let ARR = null;
+fetch("/apotheekdata/arrangementen-kenmerk.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.atc) return; ARR = j;
+  const a = leesHash(); if(a && $("#paneel").classList.contains("aan")) open(a,true);
+}).catch(()=>{});
 const B = DATA.bronnen;
 const JAAR = B.gip_jaren[B.gip_jaren.length-1];
 const VORIG = B.gip_jaren[B.gip_jaren.length-2];
@@ -717,11 +723,32 @@ function open(atc, nietInHash){
       `<p class="klein">Niet op de lijst.</p>`)+`</div>`;
   }
 
+  // ---- arrangementen (VWS / ZN Clean Team), live van /apotheekdata/arrangementen-kenmerk.json
+  const arr = ARR && ARR.atc[m.atc];
+  if(arr){
+    const vandaag = new Date().toISOString().slice(0,10);
+    const lijst = arr.flatMap(x=>x.afspraken);
+    const lopend = lijst.filter(a=>(a.verwacht||a.eind||"9999")>=vandaag);
+    const eind = lopend.map(a=>a.verwacht||a.eind||"").filter(Boolean).sort().pop()||"";
+    let noot = "";
+    if(eind && m.toetreding){
+      const d = (new Date(eind)-new Date(m.toetreding))/864e5;
+      noot = Math.abs(d)<=92 ? `De afspraak eindigt rond het einde van de bescherming (${datLang(m.toetreding)}); die datum is leidend.`
+           : d>0 ? `De afspraak loopt langer dan de bescherming (tot ${datLang(m.toetreding)}). Daarna kunnen concurrenten op de markt komen.` : "";
+    }
+    h += `<div class="groep"><h4>Financiële arrangementen</h4>`+
+      (lopend.length?`<ul class="lijst">${lopend.map(a=>`<li>${esc(a.bron)} · ${esc(a.route)} ${a.eind?"t/m "+datLang(a.eind):"zonder einddatum"}${a.verwacht&&a.verwacht!==a.eind?`, aangekondigd t/m <b>${datLang(a.verwacht)}</b>`:""}
+        ${a.omschrijving?`<span class="klein">${esc(a.omschrijving)}</span>`:""}</li>`).join("")}</ul>`
+        :`<p class="klein">Geen lopende afspraak meer (${meervoud(lijst.length,"verlopen afspraak","verlopen afspraken")}).</p>`)+
+      (noot?`<p class="klein"><b>${noot}</b></p>`:"")+`</div>`;
+  }
+
   h += `<div class="knoppen">
     <a href="${esc(DATA.addon)}#atc=${esc(m.atc)}" target="_blank" rel="noopener">Add-on dashboard</a>
     ${m.ema_url?`<a href="${esc(m.ema_url)}" target="_blank" rel="noopener">EPAR bij EMA</a>`:""}
     <a href="https://mijnoctrooi.rvo.nl/fo-eregister-view/" target="_blank" rel="noopener">Octrooiregister RVO</a>
-    <a href="${esc(DATA.horizonscan)}" target="_blank" rel="noopener">Horizonscan-overzicht</a></div>`;
+    <a href="${esc(DATA.horizonscan)}" target="_blank" rel="noopener">Horizonscan-overzicht</a>
+    ${ARR?`<a href="${esc(ARR.pagina)}?q=${encodeURIComponent((arr&&arr[0].stof)||m.naam)}" target="_blank" rel="noopener">Arrangementen</a>`:""}</div>`;
 
   $("#p-body").innerHTML = h;
   $("#paneel").classList.add("aan"); $("#dim").classList.add("aan");
