@@ -463,3 +463,11 @@ window.goatcounter.filter()   // geeft "localhost", dus er wordt niets verstuurd
 (`node --check`). Dat is niet theoretisch: bij het bouwen van het mutatietabblad
 belandde een blok CSS in het scriptdeel, waardoor de pagina wel opende maar leeg
 bleef. Zonder node wordt de controle overgeslagen, met een melding.
+
+## Koppeling met de pakkettracker
+
+Het detailpaneel haalt `/apotheekdata/pakkettracker-kenmerk.json` op (gepubliceerd door de pakkettracker in de
+repo preferentiebeleid) en toont het vergoedingstraject: ZIN-adviezen met uitkomst en status (wacht op besluit,
+prijsonderhandeling, besloten met ingangsdatum), plus een link naar de pakkettracker. Koppelen in deze volgorde:
+precies dezelfde naamdelen (Engelse slot-e weg), dan de merknaam, dan een pakkettracker-naam die geheel in de
+stofnaam van de Horizonscan zit. Lukt het ophalen niet, dan blijft het blok weg.

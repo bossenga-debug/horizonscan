@@ -895,7 +895,10 @@ function toonUitleg(){
        (nog) niet op de add-on lijst van Farmatec — en is daarmee precies de pijplijn.</p>
        <p>Kost dat add-on middel meer dan € 10 mln per jaar, dan staat er ook een link naar de
        <a href="${DATA.patentchecker.url}" target="_blank" rel="noopener">patentchecker</a>: wanneer
-       de octrooibescherming vervalt en welke biosimilars of generieken eraan komen.</p>`)+
+       de octrooibescherming vervalt en welke biosimilars of generieken eraan komen.</p>
+       <p>Heeft het Zorginstituut al over het middel geadviseerd, dan toont het detailpaneel het
+       <b>vergoedingstraject</b> uit de <a href="https://medicatieadvies.nl/apotheekdata/pakkettracker.html" target="_blank" rel="noopener">pakkettracker</a>:
+       de uitkomst van het advies en of de minister al besloot. Gekoppeld op stof- of merknaam.</p>`)+
     sectie("Zo lees je de cijfers",
       `<ul>
         <li><b>Kosten zijn een bovengrens.</b> Het zijn voorlopige rekenwaarden van de
@@ -959,6 +962,48 @@ function patentRij(r){
     `bescherming en biosimilars${codes.length>1?" ("+esc(c)+")":""}</a>`).join(", ")}</dd></div>`;
 }
 
+/* Vergoedingstraject uit de pakkettracker (medicatieadvies.nl/apotheekdata/pakkettracker.html):
+   ZIN-advies -> besluit van de minister. Bij het openen opgehaald; ontbreekt het, dan blijft het blok weg.
+   Koppelen op stofnaam (Engels hier, Nederlands daar: slot-e weg) of merknaam. */
+let PT = null;
+fetch("/apotheekdata/pakkettracker-kenmerk.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(j&&j.stof) PT=j;
+}).catch(()=>{});
+const ptDelen = s => String(s||"").toLowerCase().replace(/®/g,"").split(/[\s\-\/+,()]+/)
+  .filter(w=>w.length>2 && !["and","met","with","plus"].includes(w)).map(w=>w.replace(/e$/,""));
+const PT_UITKOMST = {positief:"vergoeden",voorwaarden:"voorwaarden aanpassen",voorwaardelijk:"voorwaardelijke toelating",
+  prijs:"alleen na prijsdaling",negatief:"niet vergoeden",uit_pakket:"niet meer vergoeden",acp:"ACP-advies",onbekend:"advies"};
+const PT_STATUS = {wacht:"wacht op besluit",onderhandeling:"prijsonderhandeling",aangekondigd:"besluit genomen, gaat in",
+  besloten:"besloten",negatief:"negatief advies",afgewezen:"niet vergoed",acp:"eindadvies volgt",onbekend:"geen besluit gevonden"};
+function ptVoor(r){
+  if(!PT) return null;
+  const d = ptDelen(r.stof), zelfde=(a,b)=>a.length===b.length && a.every(w=>b.includes(w));
+  const alle = Object.keys(PT.stof);
+  // (niet andersom: 'budesonide' hoort niet bij 'formoterol/glycopyrronium/budesonide')
+  // volgorde: precies dezelfde naamdelen, dan de merknaam, dan een pakkettracker-naam die geheel in deze naam zit
+  let sleutels = alle.filter(k=>zelfde(ptDelen(k),d)), zoek = sleutels[0];
+  if(!sleutels.length && r.merk){
+    const mk = String(r.merk).toLowerCase().replace(/®/g,"").trim(), m = PT.merk[mk];
+    if(m){ sleutels=[m]; zoek=mk; }
+  }
+  if(!sleutels.length){ sleutels = alle.filter(k=>{const n=ptDelen(k); return n.length && n.every(w=>d.includes(w));}); zoek=sleutels[0]; }
+  if(!sleutels.length) return null;
+  const gezien=new Set(), adv=[];
+  sleutels.forEach(k=>PT.stof[k].forEach(a=>{const id=a.datum+a.indicatie; if(!gezien.has(id)){gezien.add(id); adv.push(a);}}));
+  adv.sort((a,b)=>b.datum.localeCompare(a.datum));
+  return {stof:zoek, adv};
+}
+function pakketBlok(r){
+  const p=ptVoor(r);
+  if(!p) return "";
+  const rijen=p.adv.slice(0,4).map(a=>`<div class="rij"><dt>${datumNL(a.datum)}</dt><dd>${esc(PT_UITKOMST[a.uitkomst]||a.uitkomst)}`+
+    `${a.indicatie?` · ${esc(a.indicatie)}`:""} — <b>${esc(PT_STATUS[a.status]||a.status)}</b>`+
+    `${a.ingang?`, ingang ${datumNL(a.ingang)}`:""}</dd></div>`).join("");
+  return `<div class="groep"><h2>Vergoedingstraject (pakkettracker)</h2><dl>${rijen}
+    <div class="rij"><dt></dt><dd><a href="${PT.pagina}?q=${encodeURIComponent(p.stof)}&status=alle" target="_blank" rel="noopener">`+
+    `${p.adv.length>4?"alle "+p.adv.length+" adviezen":"advies en besluit"} in de pakkettracker</a></dd></div></dl></div>`;
+}
+
 function atcBlok(r){
   if(!(r.atc||[]).length) return `<div class="groep"><h2>Add-on koppeling</h2>
     <p class="voetnoot" style="padding:0">Geen ATC-code gevonden in de add-on GS-lijst.
@@ -986,6 +1031,7 @@ function toonDetail(r){
     if(rijen.length) h+=`<div class="groep"><h2>${esc(kop)}</h2><dl>${rijen.join("")}</dl></div>`;
   });
   h+=atcBlok(r);
+  h+=pakketBlok(r);
   if(r.prijsafspraak) h+=`<p class="voetnoot" style="padding:14px 0 0">Voor dit middel is een
     prijsafspraak gemaakt.</p>`;
   if(r.totale_kosten_n) h+=`<p class="voetnoot" style="padding:6px 0 0">De kostenramingen zijn
